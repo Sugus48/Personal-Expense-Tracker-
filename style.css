@@ -1,0 +1,241 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Prompt", sans-serif;
+  background-color: #f7f6f2;
+  color: #1c2b25;
+  padding: 24px 16px;
+}
+
+.container {
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+/* ส่วนหัว */
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.header h1 {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.subtitle {
+  font-size: 13px;
+  color: #5c6b64;
+}
+
+.filter-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+select,
+input {
+  font-family: "Prompt", sans-serif;
+  font-size: 14px;
+  padding: 9px 12px;
+  border: 1px solid #d7dcd8;
+  border-radius: 10px;
+  background-color: #ffffff;
+  color: #1c2b25;
+}
+
+/* การ์ดยอดรวม */
+.hero-card {
+  background-color: #1f5c48;
+  color: #ffffff;
+  border-radius: 16px;
+  padding: 22px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.hero-label {
+  font-size: 13px;
+  opacity: 0.85;
+}
+
+.hero-amount {
+  font-size: 32px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-right {
+  text-align: right;
+}
+
+.hero-income {
+  font-size: 20px;
+  font-weight: 600;
+  color: #a7f3d0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* การ์ดทั่วไปและกริด */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.card {
+  background-color: #ffffff;
+  border: 1px solid #e4e7e4;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.card h2 {
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+/* ฟอร์ม */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.btn-submit {
+  margin-top: 4px;
+  font-family: "Prompt", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 11px 16px;
+  border: none;
+  border-radius: 10px;
+  background-color: #1f5c48;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.btn-submit:hover {
+  background-color: #174737;
+}
+
+/* สรุปหมวดหมู่ */
+.category-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.category-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.bar-bg {
+  height: 8px;
+  background-color: #eef1ef;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  background-color: #c85a32;
+  border-radius: 999px;
+}
+
+/* รายการธุรกรรม */
+.tx-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.tx-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #eef1ef;
+  gap: 12px;
+}
+
+.tx-item:last-child {
+  border-bottom: none;
+}
+
+.tx-title {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.tx-meta {
+  font-size: 12px;
+  color: #6b7872;
+}
+
+.tx-amount {
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.expense-text {
+  color: #c85a32;
+}
+
+.income-text {
+  color: #1f7a58;
+}
+
+.empty-text {
+  color: #6b7872;
+  font-size: 14px;
+  padding: 16px 0;
+}
+
+/* ปรับสำหรับหน้าจอมือถือ */
+@media (max-width: 720px) {
+  .grid,
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-right {
+    text-align: left;
+  }
+}

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>สมุดบันทึกรายรับ-รายจ่าย (ฉบับมือใหม่)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- ส่วนหัว -->
+    <header class="header">
+      <div>
+        <h1>บันทึกรายรับ-รายจ่าย</h1>
+      </div>
+      <div class="filter-box">
+        <label for="category-filter">หมวดหมู่:</label>
+        <select id="category-filter">
+          <option value="all">ทั้งหมด</option>
+          <option value="food">อาหารและเครื่องดื่ม</option>
+          <option value="transport">การเดินทาง</option>
+          <option value="shopping">ช้อปปิ้ง</option>
+          <option value="bills">บิลและของใช้</option>
+        </select>
+      </div>
+    </header>
+
+    <!-- กล่องสรุปยอดใช้จ่ายวันนี้ -->
+    <section class="hero-card">
+      <div>
+        <div class="hero-label">รายจ่ายรวมทั้งหมด</div>
+        <div class="hero-amount" id="total-expense">฿0.00</div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-label">รายรับรวมทั้งหมด</div>
+        <div class="hero-income" id="total-income">+฿0.00</div>
+      </div>
+    </section>
+
+    <!-- กริดหลัก 2 คอลัมน์บนจอใหญ่ -->
+    <div class="grid">
+      <!-- ฝั่งซ้าย: ฟอร์มเพิ่มรายการ -->
+      <section class="card">
+        <h2>+ เพิ่มรายการใหม่</h2>
+        <form id="transaction-form" class="form">
+          <div class="form-group">
+            <label for="title-input">ชื่อรายการ</label>
+            <input id="title-input" type="text" placeholder="เช่น ข้าวมันไก่, ค่ารถเมล์" required />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="amount-input">จำนวนเงิน (บาท)</label>
+              <input id="amount-input" type="number" step="0.01" min="1" placeholder="100" required />
+            </div>
+
+            <div class="form-group">
+              <label for="type-input">ประเภท</label>
+              <select id="type-input">
+                <option value="expense">รายจ่าย</option>
+                <option value="income">รายรับ</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="category-input">หมวดหมู่</label>
+            <select id="category-input">
+              <option value="food">อาหารและเครื่องดื่ม</option>
+              <option value="transport">การเดินทาง</option>
+              <option value="shopping">ช้อปปิ้ง</option>
+              <option value="bills">บิลและของใช้</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn-submit">บันทึกรายการ</button>
+        </form>
+      </section>
+
+      <!-- ฝั่งขวา: สรุปตามหมวดหมู่ -->
+      <section class="card">
+        <h2>รายจ่ายตามหมวดหมู่</h2>
+        <div id="category-summary" class="category-list"></div>
+      </section>
+    </div>
+
+    <!-- รายการทั้งหมด -->
+    <section class="card list-card">
+      <h2>รายการล่าสุด</h2>
+      <div id="transaction-list" class="tx-list"></div>
+    </section>
+  </div>
+
+  <!-- เรียกใช้ไฟล์ JS ไว้ท้าย body เพื่อให้หน้าเว็บโหลดองค์ประกอบครบก่อน -->
+  <script src="script.js"></script>
+</body>
+</html>
